@@ -85,6 +85,7 @@
   .tabs { display: flex; gap: 6px; margin-bottom: 22px; border-bottom: 1px solid var(--border); }
   .tabs button { border: none; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 10px 14px; font-weight: 600; color: var(--dim); }
   .tabs button.on { color: var(--text); border-bottom-color: var(--accent); }
+  .tabs .app-icon { width: 20px; height: 20px; vertical-align: -4px; margin-right: 8px; }
   .tabs .state { font-size: 11px; color: var(--faint); margin-left: 6px; font-weight: 500; }
   .bar.days { background: var(--blue); }
   .legend .d::before { background: var(--blue); }
@@ -168,6 +169,7 @@ const APPS = {
   },
   routine: {
     name: 'Routine', url: 'https://marl75.github.io/fitness-coach/', feedback: true,
+    icon: '<svg class="app-icon" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#FFFFFF"/><rect x="190" y="237" width="132" height="38" rx="0" fill="#0F6B45"/><rect x="99" y="211" width="45" height="90" rx="16" fill="#0F6B45"/><rect x="368" y="211" width="45" height="90" rx="16" fill="#0F6B45"/><rect x="144" y="166" width="52" height="180" rx="18" fill="#0F6B45"/><rect x="316" y="166" width="52" height="180" rx="18" fill="#0F6B45"/><rect x="140" y="228" width="8" height="56" rx="0" fill="#0F6B45"/><rect x="364" y="228" width="8" height="56" rx="0" fill="#0F6B45"/></svg>',
     config: {
       apiKey: "AIzaSyAvxvKu02zr-8MCS21_gvDYuF_LqNnzjTM",
       authDomain: "fitcoach-71392.firebaseapp.com",
@@ -1335,7 +1337,7 @@ function draw() {
   const anyUser = Object.values(APPS).some(a => a.user);
   if (!anyUser) { root.innerHTML = loginHtml(Admin.message); return; }
   const a = APPS[tab];
-  const tabs = `<div class="tabs" role="tablist">${Object.entries(APPS).map(([k, x]) => `<button role="tab" aria-selected="${k === tab}" class="${k === tab ? 'on' : ''}" onclick="Admin.select('${k}')">${x.name}${x.user ? '' : '<span class="state">non connecté</span>'}</button>`).join('')}<button role="tab" aria-selected="${tab === 'site'}" class="${tab === 'site' ? 'on' : ''}" onclick="Admin.select('site')">${SITE.name}</button><button role="tab" aria-selected="${tab === 'retours'}" class="${tab === 'retours' ? 'on' : ''}" onclick="Admin.select('retours')">Retours${fbNewCount() ? `<span class="count">${fbNewCount()}</span>` : ''}</button></div>`;
+  const tabs = `<div class="tabs" role="tablist">${Object.entries(APPS).map(([k, x]) => `<button role="tab" aria-selected="${k === tab}" class="${k === tab ? 'on' : ''}" onclick="Admin.select('${k}')">${x.icon || ''}${x.name}${x.user ? '' : '<span class="state">non connecté</span>'}</button>`).join('')}<button role="tab" aria-selected="${tab === 'site'}" class="${tab === 'site' ? 'on' : ''}" onclick="Admin.select('site')">${SITE.name}</button><button role="tab" aria-selected="${tab === 'retours'}" class="${tab === 'retours' ? 'on' : ''}" onclick="Admin.select('retours')">Retours${fbNewCount() ? `<span class="count">${fbNewCount()}</span>` : ''}</button></div>`;
   let body;
   if (tab === 'site') body = renderSite();
   else if (tab === 'retours') body = renderFeedback();
